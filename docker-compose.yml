@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  funasr:
+    image: registry.cn-hangzhou.aliyuncs.com/funasr_repo/funasr:funasr-runtime-sdk-cpu-0.4.7
+    container_name: funasr-asr
+    ports:
+      - "10095:10095"
+    environment:
+      - PYTHONIOENCODING=utf-8
+    volumes:
+      - ./funasr-models:/workspace/models
+    privileged: true
+    command: >
+      /bin/bash -c "cd /workspace/FunASR/runtime/python/websocket && python funasr_wss_server.py --port 10095"
+    restart: unless-stopped
